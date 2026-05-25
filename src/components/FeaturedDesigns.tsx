@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { TeeMockup } from "@/components/TeeMockup";
 
 type FeaturedItem = {
   file: string;
@@ -16,7 +17,7 @@ async function loadFeatured(): Promise<FeaturedItem[]> {
     return images.slice(0, 4).map((file) => {
       // filename pattern: country__style.png (e.g. argentina__classic.png)
       const base = file.replace(/\.[^.]+$/, "");
-      const [country = "kit", style = "designer"] = base.split("__");
+      const [country = "tee", style = "designer"] = base.split("__");
       return {
         file,
         country: country.replace(/-/g, " "),
@@ -41,8 +42,12 @@ export async function FeaturedDesigns() {
               Featured designs
             </p>
             <h2 className="mt-2 font-display text-display-md">
-              One-of-one kits, rendered by Imagen 4
+              One-of-one designs, rendered by Imagen 4
             </h2>
+            <p className="mt-3 max-w-xl text-sm text-paper/65">
+              Chest-print graphics, DTF transferred onto premium blank cotton tees.
+              Every design is a unique render.
+            </p>
           </div>
           <Link
             href="/design"
@@ -59,16 +64,15 @@ export async function FeaturedDesigns() {
                 href="/design"
                 className="group block overflow-hidden rounded-card border border-paper/10 bg-ink transition hover:border-gold"
               >
-                <div className="aspect-square">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/featured/${it.file}`}
-                    alt={`${it.country} jersey, ${it.style} style`}
-                    className="h-full w-full object-cover transition group-hover:scale-105"
-                    loading="lazy"
+                <div className="bg-smoke p-3">
+                  <TeeMockup
+                    designSrc={`/featured/${it.file}`}
+                    color="black"
+                    alt={`${it.country} chest-print design, ${it.style} style, on a black tee`}
+                    hoverScale
                   />
                 </div>
-                <div className="px-4 py-3">
+                <div className="border-t border-paper/10 px-4 py-3">
                   <p className="font-display text-sm uppercase tracking-tight text-paper md:text-base">
                     {it.country}
                   </p>

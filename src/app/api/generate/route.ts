@@ -1,23 +1,29 @@
 /**
  * POST /api/generate
  *
- * Generates a faceless football jersey design via Google's Imagen 4 model.
+ * Generates a chest-print graphic design via Google's Imagen 4 model.
+ * The output is a square, transparent/white-background graphic ready to be
+ * DTF-transferred onto a blank cotton tee. The preview UI composites the
+ * generated artwork onto a tee mockup client-side; this endpoint only
+ * returns the artwork itself.
  *
  * Body shape:
  *   {
  *     country: string;           // country slug (e.g., "argentina")
  *     designStyle: string;       // "classic" | "modern" | "retro" | "bold"
  *     playerName?: string;       // optional, takes priority over customerName
- *     customerName?: string;     // optional, overlaid client-side
+ *     customerName?: string;     // optional, overlaid client-side on the tee
  *     jerseyNumber?: number;     // 1-99, optional
+ *     addBackPrint?: boolean;    // scaffolded for Phase 2, ignored in v1
+ *     teeColor?: "black" | "white"; // recorded for fulfillment, no prompt impact
  *   }
  *
  * Returns:
  *   { imageUrl, prompt, generationId, fallback? }
  *
  * Two prompt templates:
- *   PLAYER PATH      - player name baked into the Imagen prompt
- *   NAME-ONLY PATH   - jersey only, no text; customer name overlaid client-side
+ *   PLAYER PATH      - player name baked into the chest-print artwork
+ *   NAME-ONLY PATH   - country-only artwork, customer name overlaid client-side
  *
  * Rate limit: 10 generations per 15 minutes per IP (in-memory, resets on restart).
  *
@@ -74,19 +80,23 @@ type PromptInput = {
 function playerPrompt(p: PromptInput): string {
   const num = p.jerseyNumber ?? 10;
   return [
-    `Studio-quality photograph of a faceless football jersey for the ${p.countryName} national team at the 2026 FIFA World Cup.`,
-    `Design inspired by ${p.playerName}.`,
-    `The back of the jersey reads "${p.playerName}" and the number ${num}.`,
-    `Modern athletic cut, ${p.countryName} flag colors, professional product photography, white background, no human face, jersey only floating in frame.`,
+    `Bold chest-print graphic design for a fan t-shirt celebrating the ${p.countryName} national football team at the 2026 FIFA World Cup.`,
+    `The design features a faceless player silhouette in ${p.countryName}'s flag colors, with the name "${p.playerName}" and number ${num} integrated into the artwork as a stylized lockup.`,
+    `Include subtle ${p.countryName} flag motif and tournament year.`,
+    `Square 1:1 aspect, vibrant flat illustration style, transparent or pure white background (no scene, no shirt, no model, just the artwork ready for DTF transfer printing).`,
     `${p.designStyle} design language.`,
+    `Vector-art feel, bold typography, no photographic textures.`,
   ].join(" ");
 }
 
 function nameOnlyPrompt(p: PromptInput): string {
   return [
-    `Studio-quality photograph of a faceless football jersey for the ${p.countryName} national team at the 2026 FIFA World Cup.`,
-    `Modern athletic cut, ${p.countryName} flag colors, professional product photography, white background, no human face, jersey only floating in frame, NO TEXT, NO NAMES, NO NUMBERS.`,
+    `Bold chest-print graphic design for a fan t-shirt celebrating the ${p.countryName} national football team at the 2026 FIFA World Cup.`,
+    `Features a ${p.countryName} flag emblem with stylized football iconography, tournament year, and country name typography.`,
+    `Square 1:1 aspect, vibrant flat illustration style, transparent or pure white background (no scene, no shirt, no model, just the artwork ready for DTF transfer printing).`,
+    `NO PLAYER NAMES, NO PERSONAL NAMES, NO PLAYER FIGURES.`,
     `${p.designStyle} design language.`,
+    `Vector-art feel, bold typography, no photographic textures.`,
   ].join(" ");
 }
 
@@ -109,7 +119,7 @@ function placeholderDataUrl(countryName: string): string {
     </defs>
     <rect width='800' height='800' fill='url(#g)'/>
     <text x='50%' y='42%' font-family='Impact, sans-serif' font-size='60' fill='#d4af37' text-anchor='middle'>${safe}</text>
-    <text x='50%' y='52%' font-family='Impact, sans-serif' font-size='30' fill='#f7f7f7' text-anchor='middle'>2026 KIT PREVIEW</text>
+    <text x='50%' y='52%' font-family='Impact, sans-serif' font-size='30' fill='#f7f7f7' text-anchor='middle'>2026 TEE PREVIEW</text>
     <text x='50%' y='62%' font-family='Arial, sans-serif' font-size='18' fill='#f7f7f7' opacity='0.6' text-anchor='middle'>Imagen not configured</text>
   </svg>`;
   const b64 = Buffer.from(svg).toString("base64");
@@ -180,6 +190,10 @@ type GenerateBody = {
   playerName?: string;
   customerName?: string;
   jerseyNumber?: number;
+  // Phase 2 scaffolding: back-print is recorded but never rendered in v1.
+  addBackPrint?: boolean;
+  // Recorded with the order so fulfillment knows which blank tee to pull.
+  teeColor?: "black" | "white";
 };
 
 export async function POST(req: NextRequest) {
@@ -216,6 +230,8 @@ export async function POST(req: NextRequest) {
     typeof body.jerseyNumber === "number" && body.jerseyNumber >= 1 && body.jerseyNumber <= 99
       ? Math.floor(body.jerseyNumber)
       : undefined;
+  const teeColor: "black" | "white" = body.teeColor === "white" ? "white" : "black";
+  const addBackPrint = Boolean(body.addBackPrint);
 
   const promptInput: PromptInput = {
     countryName: country.name,
@@ -232,6 +248,8 @@ export async function POST(req: NextRequest) {
         imageUrl: placeholderDataUrl(country.name),
         prompt,
         generationId: generationId(),
+        teeColor,
+        addBackPrint,
         fallback: "imagen-not-configured",
         warning: "GOOGLE_AI_STUDIO_KEY not set. Returning placeholder gradient.",
       },
@@ -249,6 +267,8 @@ export async function POST(req: NextRequest) {
       imageUrl: primary.dataUrl,
       prompt: primaryPrompt,
       generationId: generationId(),
+      teeColor,
+      addBackPrint,
     });
   }
 
@@ -261,6 +281,8 @@ export async function POST(req: NextRequest) {
         imageUrl: secondary.dataUrl,
         prompt: fallbackPrompt,
         generationId: generationId(),
+        teeColor,
+        addBackPrint,
         fallback: "safety-filter-rejected-player-path",
       });
     }

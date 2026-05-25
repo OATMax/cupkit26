@@ -3,8 +3,8 @@ import { ShieldCheck, Truck, RotateCcw, Printer } from "lucide-react";
 const ITEMS = [
   { icon: ShieldCheck, title: "Stripe secured checkout", body: "PCI-compliant payments, 3-D Secure on every order." },
   { icon: Truck, title: "Free shipping over $75", body: "Worldwide tracked delivery on bigger orders." },
-  { icon: RotateCcw, title: "7-day returns", body: "Custom kit not right? Send it back inside a week." },
-  { icon: Printer, title: "Print-on-demand", body: "Each kit is pressed when you order. No warehouse waste." },
+  { icon: RotateCcw, title: "7-day returns", body: "Custom tee not right? Send it back inside a week." },
+  { icon: Printer, title: "DTF print-on-demand", body: "Each tee is DTF transferred when you order. No warehouse waste." },
 ];
 
 export function TrustStrip() {

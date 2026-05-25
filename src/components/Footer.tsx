@@ -15,8 +15,8 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-paper/60">
-              Custom football designs for the 2026 World Cup. Build a one-of-a-kind kit
-              for your country, your matchday, your name on the back.
+              Custom football tees for the 2026 World Cup. One-of-a-kind chest-print
+              designs, DTF transferred onto premium blank cotton tees, your name on the chest.
             </p>
             <p className="mt-4 max-w-md text-[11px] leading-relaxed text-paper/45">
               Not affiliated with or endorsed by FIFA. All trademarks belong to their
@@ -28,7 +28,7 @@ export function Footer() {
           <div>
             <p className="font-display text-xs uppercase tracking-[0.25em] text-gold">Shop</p>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><Link href="/design" className="hover:text-gold">Design yours</Link></li>
+              <li><Link href="/design" className="hover:text-gold">Design your tee</Link></li>
               <li><Link href="/countries" className="hover:text-gold">By country</Link></li>
               <li><Link href="/matches" className="hover:text-gold">By match</Link></li>
               <li><Link href="/cart" className="hover:text-gold">Cart</Link></li>

@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "All 48 countries at the 2026 World Cup",
   description:
-    "Every nation playing the 2026 World Cup, grouped A through L. Tap a country to see all its matches and design a custom kit in its colors.",
+    "Every nation playing the 2026 World Cup, grouped A through L. Tap a country to see all its matches and design a custom tee in its colors.",
   alternates: { canonical: `${SITE_URL}/countries` },
 };
 
@@ -24,7 +24,7 @@ export default function CountriesPage() {
           <h1 className="mt-2 font-display text-display-lg">All 48 countries</h1>
           <p className="mt-5 max-w-2xl text-sm text-paper/75 md:text-base">
             {qualifiedCount} confirmed, {countries.length - qualifiedCount} pending
-            inter-confederation playoffs. Pick a country to design a kit in its
+            inter-confederation playoffs. Pick a country to design a tee in its
             colors and see every fixture they play.
           </p>
         </div>

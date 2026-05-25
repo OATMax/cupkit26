@@ -66,7 +66,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `${teamLabel(m.teamA)} vs ${teamLabel(m.teamB)} - 2026 World Cup ${stageHuman(m)} - ${fmtDate(m.date)} - ${m.venue}`;
   return {
     title,
-    description: `Preview, prediction, and custom kit designs for ${teamLabel(m.teamA)} vs ${teamLabel(m.teamB)} at the 2026 World Cup. ${fmtDate(m.date)}, ${fmtTime(m.date)} at ${m.venue}, ${m.city}.`,
+    description: `Preview, prediction, and custom tee designs for ${teamLabel(m.teamA)} vs ${teamLabel(m.teamB)} at the 2026 World Cup. ${fmtDate(m.date)}, ${fmtTime(m.date)} at ${m.venue}, ${m.city}.`,
     alternates: { canonical: `${SITE_URL}/matches/${m.id}` },
     openGraph: {
       title,
@@ -233,17 +233,17 @@ export default async function MatchPage({ params }: PageProps) {
               ))}
             </div>
 
-            {/* Kit CTAs */}
+            {/* Tee CTAs */}
             <div className="mt-10 grid gap-3 md:grid-cols-2 md:gap-4">
               {aCountry && (
-                <KitCta
+                <TeeCta
                   countryName={teamLabel(m.teamA)}
                   slug={m.teamA}
                   flag={teamFlag(m.teamA)}
                 />
               )}
               {bCountry && (
-                <KitCta
+                <TeeCta
                   countryName={teamLabel(m.teamB)}
                   slug={m.teamB}
                   flag={teamFlag(m.teamB)}
@@ -292,8 +292,8 @@ export default async function MatchPage({ params }: PageProps) {
                 Designer
               </p>
               <p className="mt-2 text-sm text-paper/80">
-                Pick a country, hit generate. Imagen 4 renders a one-of-one kit in about
-                ten seconds.
+                Pick a country, hit generate. Imagen 4 renders a one-of-one chest-print
+                graphic on a blank tee in about ten seconds.
               </p>
               <Link
                 href="/design"
@@ -320,7 +320,7 @@ function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-function KitCta({ countryName, slug, flag }: { countryName: string; slug: string; flag: string }) {
+function TeeCta({ countryName, slug, flag }: { countryName: string; slug: string; flag: string }) {
   return (
     <Link
       href={`/design?country=${slug}&step=2`}
@@ -329,7 +329,7 @@ function KitCta({ countryName, slug, flag }: { countryName: string; slug: string
       <span className="flex items-center gap-3">
         <span aria-hidden className="text-2xl">{flag}</span>
         <span className="font-display text-xl uppercase tracking-tight">
-          Buy a shirt for {countryName}
+          Buy a tee for {countryName}
         </span>
       </span>
       <span className="text-xs font-bold uppercase tracking-wider text-gold group-hover:text-gold">

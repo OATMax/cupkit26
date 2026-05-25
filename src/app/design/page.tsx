@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { Configurator } from "./Configurator";
 
 export const metadata: Metadata = {
-  title: "Design your kit",
+  title: "Design your tee",
   description:
-    "Build a custom 2026 World Cup kit. Pick a country, pick a design style, add your name and number on the back. Imagen 4 renders a one-of-one preview.",
+    "Build a custom 2026 World Cup tee. Pick a country, pick a design style, add your name and number. Imagen 4 renders your chest-print graphic, we DTF-print it onto a premium blank cotton tee.",
 };
 
 export default function DesignPage() {

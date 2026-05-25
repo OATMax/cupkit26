@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { countries, countryBySlug } from "@/data/countries";
 import { cn } from "@/lib/utils";
+import { TeeMockup, TeeColorToggle, type TeeColor } from "@/components/TeeMockup";
 
 type DesignStyle = "classic" | "modern" | "retro" | "bold";
 
@@ -17,25 +18,25 @@ const DESIGN_STYLES: Array<{
   {
     id: "classic",
     label: "Classic",
-    description: "Solid block of flag colour with a sharp white collar. Timeless.",
+    description: "Bold flag-color emblem on the chest. Timeless, stadium-ready.",
     swatch: "from-pitch via-pitch-deep to-ink",
   },
   {
     id: "modern",
     label: "Modern",
-    description: "Geometric panel breaks and a sublimated abstract crest band.",
+    description: "Geometric flag motif with abstract football iconography.",
     swatch: "from-kit-red via-kit-deep to-ink",
   },
   {
     id: "retro",
     label: "Retro",
-    description: "Crew neck, chest stripe, vintage cuff trim. Built for the away end.",
+    description: "Vintage badge style, faded ink feel, '70s tournament vibe.",
     swatch: "from-gold via-gold-deep to-ink",
   },
   {
     id: "bold",
     label: "Bold",
-    description: "High-contrast colour blocking, oversized number, statement back.",
+    description: "High-contrast graphic, oversized typography, statement print.",
     swatch: "from-pitch-light via-pitch to-pitch-deep",
   },
 ];
@@ -50,6 +51,8 @@ type GenerateResult = {
   generationId: string;
   fallback?: string;
   warning?: string;
+  teeColor?: TeeColor;
+  addBackPrint?: boolean;
 };
 
 export function Configurator() {
@@ -79,6 +82,8 @@ export function Configurator() {
   const [playerName, setPlayerName] = React.useState("");
   const [customerName, setCustomerName] = React.useState("");
   const [jerseyNumber, setJerseyNumber] = React.useState<string>("10");
+  // Tee color: BLACK default per DTF best-practice (richer print on dark fabric).
+  const [teeColor, setTeeColor] = React.useState<TeeColor>("black");
 
   // Generation state
   const [generating, setGenerating] = React.useState(false);
@@ -126,6 +131,9 @@ export function Configurator() {
           playerName: playerName.trim() || undefined,
           customerName: customerName.trim() || undefined,
           jerseyNumber: jerseyNum,
+          teeColor,
+          // Phase 2 scaffold. The UI for this lands later; payload field is in place.
+          addBackPrint: false,
         }),
       });
       const json = (await res.json()) as GenerateResult & { error?: string };
@@ -146,13 +154,12 @@ export function Configurator() {
     setError(null);
   }
 
-  // Whether the user's name should be overlaid client-side on the rendered image
-  // (i.e. the NAME-ONLY path won, not the PLAYER path).
+  // Whether the user's name should be overlaid client-side on the rendered tee
+  // (NAME-ONLY path: customer name printed below the chest graphic on the tee).
   const showNameOverlay = Boolean(
     result &&
       !playerName.trim() &&
-      customerName.trim() &&
-      (result.fallback === "safety-filter-rejected-player-path" || !playerName.trim()),
+      customerName.trim(),
   );
   const overlayNumber = jerseyNumber && /^\d+$/.test(jerseyNumber) ? jerseyNumber : "";
 
@@ -161,10 +168,11 @@ export function Configurator() {
       <div className="mx-auto max-w-[1280px] px-5 md:px-10">
         <header className="mb-8 md:mb-12">
           <p className="font-display text-xs uppercase tracking-[0.3em] text-gold">Configurator</p>
-          <h1 className="mt-2 font-display text-display-lg">Design your kit</h1>
+          <h1 className="mt-2 font-display text-display-lg">Design your tee</h1>
           <p className="mt-4 max-w-2xl text-sm text-paper/70 md:text-base">
             Three steps. Pick a country, pick a design language, add the personal touch.
-            Imagen 4 renders a faceless one-of-one preview in about 10 seconds.
+            Imagen 4 renders your one-of-one chest-print graphic in about 10 seconds.
+            We print it on a premium blank cotton tee and ship it.
           </p>
         </header>
 
@@ -189,6 +197,8 @@ export function Configurator() {
               setCustomerName={setCustomerName}
               jerseyNumber={jerseyNumber}
               setJerseyNumber={setJerseyNumber}
+              teeColor={teeColor}
+              setTeeColor={setTeeColor}
               generating={generating}
               error={error}
               result={result}
@@ -396,6 +406,8 @@ type PersonalizeProps = {
   setCustomerName: (s: string) => void;
   jerseyNumber: string;
   setJerseyNumber: (s: string) => void;
+  teeColor: TeeColor;
+  setTeeColor: (c: TeeColor) => void;
   generating: boolean;
   error: string | null;
   result: GenerateResult | null;
@@ -416,6 +428,8 @@ function StepPersonalize(props: PersonalizeProps) {
     setCustomerName,
     jerseyNumber,
     setJerseyNumber,
+    teeColor,
+    setTeeColor,
     generating,
     error,
     result,
@@ -435,14 +449,14 @@ function StepPersonalize(props: PersonalizeProps) {
           Make it yours
         </h2>
         <p className="mt-2 text-sm text-paper/65 md:text-base">
-          {countryName} kit, <span className="text-gold">{style}</span> language.
-          Add one personal touch and we'll print it on the back.
+          {countryName} tee, <span className="text-gold">{style}</span> language.
+          Add one personal touch and we'll DTF-print it on a premium blank cotton tee.
         </p>
 
         <div className="mt-6 space-y-5 md:mt-8">
           <Field
             label="Favorite player name (optional)"
-            hint="If filled, the design is inspired by this player and their name prints on the back. Player path is mutually exclusive with the name-only path below."
+            hint="If filled, the artwork is inspired by this player and their name is baked into the chest-print graphic. Player path is mutually exclusive with the name-only path below."
             disabled={false}
           >
             <input
@@ -456,7 +470,7 @@ function StepPersonalize(props: PersonalizeProps) {
 
           <Field
             label="Your name (optional)"
-            hint="If filled instead, the design stays neutral and your name prints clean on the back. Capped at 16 characters."
+            hint="If filled instead, the artwork stays neutral and your name prints below it on the chest. Capped at 16 characters."
             disabled={playerActive}
           >
             <input
@@ -498,7 +512,7 @@ function StepPersonalize(props: PersonalizeProps) {
               generating ? "opacity-70" : "hover:bg-kit-deep",
             )}
           >
-            {generating ? "Imagen is rendering your jersey..." : "Generate my shirt"}
+            {generating ? "Imagen is rendering your design..." : "Generate my tee"}
           </button>
           {result && (
             <button
@@ -512,7 +526,7 @@ function StepPersonalize(props: PersonalizeProps) {
         </div>
 
         <p className="mt-4 text-[11px] uppercase tracking-wider text-paper/45">
-          Imagen 4 powered. Free shipping over $75.
+          Imagen 4 powered. DTF printed on demand. Free shipping over $75.
         </p>
 
         {error && (
@@ -526,6 +540,8 @@ function StepPersonalize(props: PersonalizeProps) {
         countryName={countryName}
         generating={generating}
         result={result}
+        teeColor={teeColor}
+        setTeeColor={setTeeColor}
         showNameOverlay={showNameOverlay}
         overlayName={overlayName}
         overlayNumber={overlayNumber}
@@ -560,6 +576,8 @@ function PreviewPane({
   countryName,
   generating,
   result,
+  teeColor,
+  setTeeColor,
   showNameOverlay,
   overlayName,
   overlayNumber,
@@ -567,35 +585,31 @@ function PreviewPane({
   countryName: string;
   generating: boolean;
   result: GenerateResult | null;
+  teeColor: TeeColor;
+  setTeeColor: (c: TeeColor) => void;
   showNameOverlay: boolean;
   overlayName: string;
   overlayNumber: string;
 }) {
   return (
     <div className="relative">
-      <div className="aspect-square w-full overflow-hidden rounded-card border border-paper/10 bg-smoke">
+      <div
+        className={cn(
+          "aspect-square w-full overflow-hidden rounded-card border border-paper/10",
+          teeColor === "black" ? "bg-smoke" : "bg-paper/85",
+        )}
+      >
         {generating ? (
           <LoadingState />
         ) : result ? (
           <div className="relative h-full w-full">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={result.imageUrl}
-              alt={`${countryName} jersey, custom design`}
-              className="h-full w-full object-cover"
+            <TeeMockup
+              designSrc={result.imageUrl}
+              color={teeColor}
+              alt={`${countryName} chest-print design, on a ${teeColor} tee`}
+              overlayName={showNameOverlay ? overlayName : undefined}
+              overlayNumber={showNameOverlay ? overlayNumber : undefined}
             />
-            {showNameOverlay && (overlayName || overlayNumber) && (
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-end pb-12">
-                <div className="rounded-pill bg-black/60 px-5 py-2 font-display text-2xl uppercase tracking-tight text-white backdrop-blur md:text-3xl">
-                  {overlayName}
-                </div>
-                {overlayNumber && (
-                  <div className="mt-2 font-display text-6xl text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.7)] md:text-7xl">
-                    {overlayNumber}
-                  </div>
-                )}
-              </div>
-            )}
             {result.warning && (
               <div className="absolute left-3 top-3 max-w-[80%] rounded-chip bg-black/70 px-3 py-1.5 text-[10px] uppercase tracking-wider text-gold">
                 {result.warning}
@@ -603,8 +617,16 @@ function PreviewPane({
             )}
           </div>
         ) : (
-          <EmptyState countryName={countryName} />
+          <EmptyState countryName={countryName} teeColor={teeColor} />
         )}
+      </div>
+
+      {/* Tee color toggle: always visible so users see what color they're ordering. */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <TeeColorToggle value={teeColor} onChange={setTeeColor} />
+        <p className="text-[10px] uppercase tracking-wider text-paper/45">
+          Premium 100% cotton blank tee
+        </p>
       </div>
 
       {result && !generating && (
@@ -636,24 +658,26 @@ function LoadingState() {
         <div className="absolute inset-2 rounded-full bg-gold/70" />
       </div>
       <p className="font-display text-lg uppercase tracking-tight text-paper">
-        Imagen is rendering your jersey
+        Imagen is rendering your design
       </p>
       <p className="max-w-[260px] text-xs text-paper/55">
-        Roughly 10 seconds. Each render is a one-of-one. We never reuse the same image twice.
+        Roughly 10 seconds. Each render is a one-of-one. We never reuse the same artwork twice.
       </p>
     </div>
   );
 }
 
-function EmptyState({ countryName }: { countryName: string }) {
+function EmptyState({ countryName, teeColor }: { countryName: string; teeColor: TeeColor }) {
+  const textColor = teeColor === "black" ? "text-paper" : "text-ink";
+  const subtleColor = teeColor === "black" ? "text-paper/55" : "text-ink/60";
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-8 text-center">
       <span className="font-display text-xs uppercase tracking-[0.3em] text-gold">Preview</span>
-      <p className="font-display text-2xl uppercase tracking-tight text-paper md:text-3xl">
+      <p className={cn("font-display text-2xl uppercase tracking-tight md:text-3xl", textColor)}>
         {countryName}
       </p>
-      <p className="max-w-xs text-xs text-paper/55 md:text-sm">
-        Fill in the panel on the left and hit Generate. Your shirt appears here in
+      <p className={cn("max-w-xs text-xs md:text-sm", subtleColor)}>
+        Fill in the panel on the left and hit Generate. Your tee mockup appears here in
         about 10 seconds.
       </p>
     </div>

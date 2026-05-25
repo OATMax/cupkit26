@@ -61,7 +61,7 @@ export function Header() {
             href="/design"
             className="rounded-pill bg-kit-red px-5 py-2 text-white hover:bg-kit-deep"
           >
-            Design yours
+            Design your tee
           </Link>
         </nav>
 
@@ -101,7 +101,7 @@ export function Header() {
               className="mt-2 rounded-pill bg-kit-red px-5 py-3 text-center text-white hover:bg-kit-deep"
               onClick={() => setOpen(false)}
             >
-              Design yours
+              Design your tee
             </Link>
           </nav>
         </div>

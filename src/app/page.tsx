@@ -24,12 +24,13 @@ export default function HomePage() {
           </p>
           <h1 className="mt-5 max-w-[1100px] font-display text-display-xl">
             <span className="block">Custom football</span>
-            <span className="block">designs for the</span>
+            <span className="block">tees for the</span>
             <span className="block text-gold">2026 World Cup</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/80 md:text-lg">
-            Pick a country, pick a design, put your number on the back.
-            One-of-a-kind kits rendered by Imagen 4, printed on demand, shipped worldwide.
+            Pick a country, pick a design, add your name and number.
+            One-of-a-kind chest-print graphics rendered by Imagen 4, DTF transferred
+            onto premium blank cotton tees, shipped worldwide.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -37,7 +38,7 @@ export default function HomePage() {
               href="/design"
               className="inline-flex items-center gap-2 rounded-pill bg-kit-red px-7 py-3.5 text-sm font-extrabold uppercase tracking-wider text-white hover:bg-kit-deep"
             >
-              Design yours <ArrowRight size={16} aria-hidden />
+              Design your tee <ArrowRight size={16} aria-hidden />
             </Link>
             <Link
               href="/matches"
@@ -68,13 +69,13 @@ export default function HomePage() {
       <section className="border-t border-paper/10 bg-kit-red py-16 text-white md:py-20">
         <div className="mx-auto max-w-[1280px] px-5 md:px-10">
           <p className="font-display text-xs uppercase tracking-[0.3em] text-white/80">
-            Your kit, your match
+            Your tee, your match
           </p>
           <h2 className="mt-3 max-w-3xl font-display text-display-lg">
             Be the only fan in the stadium wearing it.
           </h2>
           <p className="mt-4 max-w-xl text-sm text-white/85 md:text-base">
-            Custom prints ship in 5 to 7 business days. Order before the group stage
+            DTF-printed tees ship in 5 to 7 business days. Order before the group stage
             ends to wear yours into the knockouts.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">

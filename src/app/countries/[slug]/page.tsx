@@ -18,14 +18,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const c = countryBySlug(slug);
   if (!c) return { title: "Country not found" };
   return {
-    title: `${c.name} at the 2026 World Cup - kit designer + all matches`,
-    description: `Design a custom ${c.name} kit for the 2026 World Cup. See every Group ${c.group} fixture, kickoff time, and venue.`,
+    title: `${c.name} at the 2026 World Cup - tee designer + all matches`,
+    description: `Design a custom ${c.name} tee for the 2026 World Cup. See every Group ${c.group} fixture, kickoff time, and venue.`,
     alternates: { canonical: `${SITE_URL}/countries/${c.slug}` },
   };
 }
 
-// Plausible national-kit palette anchored to flag colours, not invented brand specs.
-const COUNTRY_KIT_COLOURS: Record<string, string> = {
+// Plausible national palette anchored to flag colours, not invented brand specs.
+const COUNTRY_TEE_COLOURS: Record<string, string> = {
   usa: "Navy blue, white, red",
   canada: "Red, white",
   mexico: "Green, white, red",
@@ -125,7 +125,7 @@ export default async function CountryPage({ params }: PageProps) {
   );
   const groupMates = countries.filter((x) => x.group === c.group && x.slug !== c.slug);
 
-  const kitColours = COUNTRY_KIT_COLOURS[c.slug] ?? "Flag-based palette";
+  const teeColours = COUNTRY_TEE_COLOURS[c.slug] ?? "Flag-based palette";
   const isHost = c.slug === "usa" || c.slug === "canada" || c.slug === "mexico";
 
   const orgLd = {
@@ -176,7 +176,7 @@ export default async function CountryPage({ params }: PageProps) {
                 href={`/design?country=${c.slug}&step=2`}
                 className="rounded-pill bg-kit-red px-6 py-3.5 text-sm font-extrabold uppercase tracking-wider text-white hover:bg-kit-deep"
               >
-                Design your {c.name} shirt
+                Design your {c.name} tee
               </Link>
               <Link
                 href="/countries"
@@ -236,7 +236,7 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
 
           <aside className="space-y-8">
-            <Block label="Kit palette" value={kitColours} />
+            <Block label="Tee palette" value={teeColours} />
             <Block label="Group" value={`Group ${c.group}`} />
             <Block
               label="Qualified via"
@@ -264,11 +264,11 @@ export default async function CountryPage({ params }: PageProps) {
             </div>
             <div className="rounded-card border border-gold/30 bg-pitch/10 p-5">
               <p className="font-display text-xs uppercase tracking-[0.25em] text-gold">
-                Designer
+                Tee designer
               </p>
               <p className="mt-2 text-sm text-paper/80">
                 Open the configurator pre-loaded with {c.name}. Pick a style, add your
-                name and number, hit generate.
+                name and number, hit generate. We DTF-print it on a premium blank tee.
               </p>
               <Link
                 href={`/design?country=${c.slug}&step=2`}

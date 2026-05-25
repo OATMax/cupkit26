@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Your cart",
-  description: "Review your custom 2026 World Cup kits before checkout.",
+  description: "Review your custom 2026 World Cup tees before checkout.",
   robots: { index: false, follow: false },
 };
 
@@ -15,14 +15,14 @@ export default function CartPage() {
         <h1 className="mt-2 font-display text-display-lg">Your cart is empty</h1>
         <p className="mt-5 text-base text-paper/70 md:text-lg">
           Stripe checkout wires up in Phase 2. For now, head to the designer and
-          mock up a kit.
+          mock up a tee.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/design"
             className="rounded-pill bg-kit-red px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-white hover:bg-kit-deep"
           >
-            Design a kit
+            Design a tee
           </Link>
           <Link
             href="/countries"

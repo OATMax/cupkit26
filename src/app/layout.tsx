@@ -16,15 +16,15 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} · Custom Football Kits for the 2026 World Cup`,
+    default: `${SITE_NAME} · Custom Football Tees for the 2026 World Cup`,
     template: `%s · ${SITE_NAME}`,
   },
   description:
-    "Design a custom football kit for the 2026 World Cup. All 48 countries, every match, your name and number on the back. Independent fan apparel, not affiliated with FIFA.",
+    "Design a custom football tee for the 2026 World Cup. AI-rendered chest-print designs, DTF transferred onto blank cotton tees. All 48 countries. Independent fan apparel, not affiliated with FIFA.",
   openGraph: {
-    title: `${SITE_NAME} · Custom Football Kits for the 2026 World Cup`,
+    title: `${SITE_NAME} · Custom Football Tees for the 2026 World Cup`,
     description:
-      "Design a custom football kit for the 2026 World Cup. All 48 countries, every match, your number on the back.",
+      "Design a custom football tee for the 2026 World Cup. AI-rendered chest-print designs on premium cotton, all 48 countries, your name on the chest.",
     url: SITE_URL,
     siteName: SITE_NAME,
     type: "website",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
-    description: "Custom football kits for the 2026 World Cup.",
+    description: "Custom football tees for the 2026 World Cup.",
   },
   robots: { index: true, follow: true },
 };
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: SITE_NAME,
     url: SITE_URL,
     description:
-      "Independent custom football apparel store for the 2026 World Cup. Not affiliated with FIFA.",
+      "Independent custom football tee store for the 2026 World Cup. AI-rendered chest-print designs, DTF transferred onto blank cotton tees. Not affiliated with FIFA.",
     sameAs: [],
     disclaimer:
       "Not affiliated with or endorsed by FIFA. All trademarks belong to their respective owners.",

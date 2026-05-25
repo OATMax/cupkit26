@@ -1,7 +1,7 @@
 /**
  * scripts/seed-featured.ts
  *
- * Generates 4 sample Imagen 4 jersey designs and writes them to
+ * Generates 4 sample Imagen 4 chest-print designs and writes them to
  * public/featured/ as PNG files. Idempotent: if a target file already exists,
  * the script skips that slot. Pass --force to regenerate everything.
  *
@@ -11,7 +11,8 @@
  *
  * The script reuses the same NAME-ONLY prompt template that the production
  * /api/generate endpoint uses, so previews stay consistent with what users
- * see in the configurator.
+ * see in the configurator. The artwork is a square chest-print graphic on
+ * transparent/white background; the homepage composites it onto a tee mockup.
  */
 
 import { promises as fs } from "node:fs";
@@ -30,9 +31,12 @@ const FEATURED: Array<{ country: string; countryName: string; style: string }> =
 
 function nameOnlyPrompt(countryName: string, style: string): string {
   return [
-    `Studio-quality photograph of a faceless football jersey for the ${countryName} national team at the 2026 FIFA World Cup.`,
-    `Modern athletic cut, ${countryName} flag colors, professional product photography, white background, no human face, jersey only floating in frame, NO TEXT, NO NAMES, NO NUMBERS.`,
+    `Bold chest-print graphic design for a fan t-shirt celebrating the ${countryName} national football team at the 2026 FIFA World Cup.`,
+    `Features a ${countryName} flag emblem with stylized football iconography, tournament year, and country name typography.`,
+    `Square 1:1 aspect, vibrant flat illustration style, transparent or pure white background (no scene, no shirt, no model, just the artwork ready for DTF transfer printing).`,
+    `NO PLAYER NAMES, NO PERSONAL NAMES, NO PLAYER FIGURES.`,
     `${style} design language.`,
+    `Vector-art feel, bold typography, no photographic textures.`,
   ].join(" ");
 }
 

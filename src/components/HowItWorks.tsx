@@ -11,13 +11,13 @@ const STEPS = [
     n: "02",
     icon: Palette,
     title: "Pick a design + number",
-    body: "Modern, retro, away, third-kit. Add your own number on the back. Player name field is optional and yours to fill.",
+    body: "Modern, retro, classic, bold. Add your own number, plus your name or a player name. Imagen 4 bakes it into the chest-print artwork.",
   },
   {
     n: "03",
     icon: Eye,
-    title: "Preview your shirt",
-    body: "Front and back, light and dark, on a real mannequin render. Approve it, we print it, it ships.",
+    title: "Preview on a real tee",
+    body: "See your design composited on a black or white blank cotton tee. Approve it, we DTF-print it, it ships in 5 to 7 days.",
   },
 ];
 
@@ -28,7 +28,7 @@ export function HowItWorks() {
         <div className="max-w-2xl">
           <p className="font-display text-xs uppercase tracking-[0.3em] text-gold">How it works</p>
           <h2 className="mt-2 font-display text-display-md">
-            Three steps to your kit
+            Three steps to your tee
           </h2>
           <p className="mt-4 text-sm text-paper/70 md:text-base">
             No login, no signup wall. Design first, checkout second.
