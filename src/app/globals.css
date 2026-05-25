@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0a0a0a;
+  --paper: #F7F7F7;
+  --pitch: #0a4d2a;
+  --pitch-deep: #063a1f;
+  --kit-red: #c8102e;
+  --kit-deep: #9a0c23;
+  --gold: #d4af37;
+  --gold-deep: #a8862a;
+  --smoke: #141414;
+}
+
+html, body {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Display text uses Anton via the layout-injected variable */
+.font-display,
+h1, h2, h3 {
+  font-family: var(--font-anton), Impact, "Helvetica Neue Condensed Black", sans-serif;
+  text-transform: uppercase;
+}
+
+/* Selection: gold-on-ink for tournament feel */
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* Hide scrollbar utility for horizontal scrollers */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
+
+/* Subtle pitch-line texture for hero backdrops */
+.pitch-lines {
+  background-image:
+    linear-gradient(transparent 0%, transparent 49.5%, rgba(247, 247, 247, 0.05) 49.5%, rgba(247, 247, 247, 0.05) 50.5%, transparent 50.5%),
+    radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08), transparent 60%);
+}
